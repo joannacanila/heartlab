@@ -98,11 +98,13 @@ def test_landing_is_an_introduction_not_a_simulator(browser, server_b):
     pg, errors = _page(browser, server_b + "/")
     assert pg.is_visible("#landing") and not pg.is_visible("#simulate")
     assert pg.is_visible("#syntheticBanner")                         # synthetic data is always flagged
-    assert pg.locator("#heroHeart canvas, #heroHeart.no-webgl").count() >= 1
+    assert pg.locator("canvas").count() == 0                                          # no decorative background drawing
     assert pg.locator("#landing input, #landing select, #landing output").count() == 0   # no simulation controls
     assert "Explore the simulator" in pg.inner_text("#enterBtn")
-    assert pg.locator("#landing a, #landing button:not(#discBtn)").count() == 1          # one call to action
-    assert pg.inner_text("#lHead").replace("\n", "") == "HEARTLAB"
+    assert pg.locator("#landing a").count() == 1                                         # one call to action
+    assert pg.inner_text(".brand-word") == "HEARTLAB" and pg.inner_text("#lHead") == "HEARTLAB"
+    assert pg.eval_on_selector("#lHead", "e => getComputedStyle(e).webkitTextStrokeWidth") in ("0px", "")
+    assert pg.locator("#atlasGrid .tile").count() == len(_api(server_b, "/api/states")["states"])
     assert "personal risk calculator" not in pg.inner_text("#landing")                 # the old sentence is gone
     assert pg.evaluate("document.documentElement.scrollHeight <= innerHeight")         # fits one viewport
     assert pg.is_visible("#appNav")
@@ -113,6 +115,26 @@ def test_landing_is_an_introduction_not_a_simulator(browser, server_b):
     assert pg.is_visible("#model")
     pg.click(".brand"); _settle(pg)
     assert pg.is_visible("#landing")
+    assert errors == []
+
+
+def test_landing_atlas_reads_states_and_opens_the_simulator(browser, server_b):
+    pg, errors = _page(browser, server_b + "/"); _settle(pg)
+    data = _api(server_b, "/api/states")["states"]
+    s = data[0]
+    assert "Point at a state" in pg.inner_text("#atlasRead")
+    pg.hover(f"[data-code={s['state']}]")
+    read = pg.inner_text("#atlasRead")
+    assert s["state_name"] in read and f"{s['observed_rate']:.1f}" in read        # observed values, not model output
+    pg.click(".chip[data-key=smoking]")
+    assert pg.get_attribute(".chip[data-key=smoking]", "aria-pressed") == "true"
+    lo = min(d["smoking"] for d in data)
+    assert f"{lo:.1f}%" in pg.inner_text("#atlasLegend")                           # the legend follows the variable
+    first = pg.locator("#atlasGrid .tile[tabindex='0']")
+    first.focus(); pg.keyboard.press("ArrowRight")                                     # one tab stop, arrows move
+    assert pg.evaluate("document.activeElement.classList.contains('tile')") and pg.evaluate("document.activeElement.tabIndex") == 0
+    pg.click(f"[data-code={s['state']}]"); _settle(pg, 1200)
+    assert pg.url.endswith("#/simulate") and pg.input_value("#baselineSelect") == s["state"]
     assert errors == []
 
 

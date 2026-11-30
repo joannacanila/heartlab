@@ -15,7 +15,7 @@
   <link rel="icon" href="/static/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
   <link rel="manifest" href="/static/site.webmanifest">
-  <meta name="theme-color" content="#0d0f16">
+  <meta name="theme-color" content="#f7f7f5">
   <link rel="preload" href="/static/fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
@@ -58,33 +58,38 @@
 
   <main id="main">
     <!-- Landing ---------------------------------------------------------------------------- -->
-    <section class="view landing deep" id="landing" aria-labelledby="lHead">
-      <!-- Background, back to front: a deep ground lit from the pointer, the engraved heart (illustration only),
-           and the 51 jurisdictions of the dataset plotted at their real values (smoking against the observed CHD
-           death rate). Hovering near a point names that jurisdiction. Nothing in the background is model output. -->
-      <div class="l-bg" aria-hidden="true">
-        <div class="l-glow"></div>
-        <div class="heart l-heart" id="heroHeart"><svg class="heart-fallback"><use href="#mark"/></svg></div>
-        <canvas class="l-field" id="field"></canvas>
-      </div>
-      <p class="l-read" id="fieldRead" aria-hidden="true"></p>
+    <!-- One full screen, set like an atlas plate: the HEARTLAB title across the top, and below it the 51 jurisdictions
+         as a tile map in roughly their geographic places. The short description, the variable switch and the state
+         readout sit in the map's empty "ocean" cells. Every colour on the map is observed 1998 data, never model
+         output. Hover reads a state; clicking it opens the simulator from that state. -->
+    <section class="view landing" id="landing" aria-labelledby="lHead">
+      <div class="plate" id="atlasGrid">
+        <header class="pl-title">
+          <p class="pl-kicker">Coronary heart disease and four risk factors · U.S. states, 1998</p>
+          <h1 id="lHead">HEARTLAB</h1>
+        </header>
 
-      <div class="l-center">
-        <h1 class="l-word" id="lHead" aria-label="HEARTLAB">HEART<span>LAB</span></h1>
-        <div class="l-desc">
-          <p class="l-lede">Exploring how lifestyle risk factors relate to coronary heart disease deaths across U.S. states.</p>
+        <div class="pl-desc">
+          <p>A regression model of coronary heart disease deaths across the 50 states and DC, built on smoking, obesity, physical inactivity and diet.</p>
           <div class="disc" id="disc">
-            <button class="disc-btn" id="discBtn" type="button" aria-expanded="false" aria-controls="discPop" aria-label="About this tool: disclaimer">
-              <svg aria-hidden="true"><use href="#i-info"/></svg>
-            </button>
-            <div class="disc-pop" id="discPop" role="dialog" aria-label="Disclaimer">
-              <p>HEARTLAB is an educational modeling tool. It examines associations between lifestyle risk factors and coronary heart disease mortality across U.S. states, using historical state-level data and a multiple linear regression model.</p>
-              <p>Its results describe population-level statistical relationships, not an individual’s medical risk. Associations do not establish causation, and simulated estimates depend on the model’s assumptions and on the values entered.</p>
-              <p>It is not intended for medical diagnosis or treatment decisions.</p>
-            </div>
+          <button class="disc-btn" id="discBtn" type="button" aria-expanded="false" aria-controls="discPop">
+            <svg aria-hidden="true"><use href="#i-info"/></svg><span>About this tool</span>
+          </button>
+          <div class="disc-pop" id="discPop" role="dialog" aria-label="About this tool">
+            <p>HEARTLAB is an educational modeling tool. It examines associations between lifestyle risk factors and coronary heart disease mortality across U.S. states, using historical state-level data and a multiple linear regression model.</p>
+            <p>Its results describe population-level statistical relationships, not an individual’s medical risk. Associations do not establish causation, and simulated estimates depend on the model’s assumptions and on the values entered.</p>
+            <p>It is not intended for medical diagnosis or treatment decisions.</p>
           </div>
         </div>
-        <a class="enter" id="enterBtn" href="#/simulate"><span>Explore the simulator</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="pl-actions">
+          <a class="enter" id="enterBtn" href="#/simulate"><span>Explore the simulator</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="pl-chips" id="atlasChips" role="group" aria-label="Colour the map by" hidden></div>
+        <div class="pl-legend" id="atlasLegend" aria-hidden="true" hidden></div>
+        <div class="pl-read" id="atlasRead" aria-live="polite" hidden></div>
       </div>
     </section>
 
@@ -171,8 +176,7 @@
     </section>
   </main>
 
-  <script src="/static/heart.js"></script>
-  <script src="/static/field.js"></script>
+  <script src="/static/atlas.js"></script>
   <script src="/static/charts.js"></script>
   <script src="/static/app.js"></script>
 </body>

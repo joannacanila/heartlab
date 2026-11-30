@@ -1,6 +1,6 @@
 # Heartlab design system: the plate
 
-A scientific plate: alabaster paper, deep ink and one arterial crimson. The heart is an engraved contour study, not a product render. Light and dark themes are designed separately; neither is an inversion of the other. The landing page is the exception: it is always deep-toned, a dark plate the data is drawn on.
+A scientific plate: alabaster paper, deep ink and one arterial crimson. Light and dark themes are designed separately; neither is an inversion of the other. The landing page uses the same paper and ink as the app.
 
 ## Colour (tokens in `app/frontend/styles.css` `:root`)
 | Role | Light | Dark | Meaning |
@@ -13,9 +13,8 @@ A scientific plate: alabaster paper, deep ink and one arterial crimson. The hear
 | `--base` | #4a5878 | #9cadd6 | The starting point (marker, slider tick, −1 SD) |
 | `--amber` (+ wash, line) | #8a5a00 | #e8b75c | **User-supplied assumptions** (smoking response), extrapolation flags, the fruit/veg sign note |
 | `--dot` | #b9bcc8 | #4a5066 | Observed state data in charts |
-| `.deep` landing tokens | n/a | #090a0f ground, #eef0f6 ink, #ff5a70 accent, wine #5a1020 and steel #1c2846 light | The landing plate, identical in both themes |
 
-Charts read these tokens through inline `style` (see `charts.js`), so they follow the theme. The heart reads `--heart-*` and `--accent` and re-reads them when the theme changes.
+Charts read these tokens through inline `style` (see `charts.js`), so they follow the theme.
 
 ## Theme
 `data-theme` on `<html>` (`light` or `dark`), stored in `localStorage["heartlab-theme"]` and applied by an inline script before first paint. With nothing stored, `prefers-color-scheme` decides. The toggle sits in the top bar on every view.
@@ -23,20 +22,14 @@ Charts read these tokens through inline `style` (see `charts.js`), so they follo
 ## Type
 - **Hanken Grotesk** (variable, 300–800, self-hosted): everything, with tabular figures for numbers.
 - **Fragment Mono**: only the fitted equation and source column names.
-- Scale: the landing wordmark is 64–260px, weight 800, −0.06em tracking, "HEART" solid and "LAB" outlined. View titles are 32–34px; section heads 19–23px; body 16px; captions 13–13.5px. The headline estimate is 60–92px, 620 weight, in crimson.
-- Fragment Mono also sets the landing field's axis labels and readout.
+- Scale: landing title sized from the screen height (about 1.6 map rows), 800 weight; view titles 32–34px; section heads 19–23px; body 16px; captions 13–13.5px. The headline estimate is 60–92px, 620 weight, in crimson.
 - No uppercase micro-labels and no letter-spaced eyebrows.
 
 ## Mark
 One cardiac cycle (ECG trace) whose R peak is a data point: the trace in ink, the point in crimson. It is used in the bar and as the favicon: `mark.svg` (theme-aware), plus `icons/` with `favicon.ico` (16/32/48), a 32px PNG, the 180px Apple touch icon and 192/512 manifest icons, all on a #0d0f16 tile. Regenerate them with `scripts/make_icons.py`.
 
 ## Structure
-- **Landing:** one full-screen deep-toned composition with nothing to scroll. In the centre: the HEARTLAB wordmark, one line of description with an ⓘ disclaimer button, and one call to action, **Explore the simulator**. Behind it, from back to front:
-  - a ground lit from the pointer (wine and steel radial light);
-  - the engraved heart, drawn as lines only;
-  - the 51 jurisdictions plotted at their real values (smoking against the observed CHD rate), with hairline axes.
-
-  The jurisdiction nearest the pointer is dimensioned to both axes and named in a mono readout. There are no simulation controls or estimates. The bar floats over the landing; the theme toggle is hidden there.
+- **Landing:** one full screen set like an atlas plate, in the app's paper and ink, on a 12-column by 10-row grid that runs the full width. **HEARTLAB** runs large across rows 1–2 (800 weight, tight tracking) under a one-line kicker with the subject and year. The 51 jurisdictions fill rows 3–10 as a tile map. Everything else sits in the map's empty ocean cells on the same column edges: variable chips in the top row, the legend top-left, the description with **About this tool** bottom-left, **Explore the simulator** in the gap between Texas and Florida, and the state readout bottom-right. Short screens tighten the corner blocks; portrait screens and phones stack the same parts. The bar and theme toggle are the same as everywhere else.
 - **App:** one top bar on every view: Simulator, Model evidence, Methods & data, and the theme toggle.
   - **Simulator:** "Build a scenario", then three numbered steps:
     1. Starting point (select).
@@ -47,7 +40,9 @@ One cardiac cycle (ECG trace) whose R peak is a data point: the trace in ink, th
   - **Model evidence** and **Methods & data:** long-form pages with a section index.
 
 ## Components
-- **Disclaimer:** a 30px circular ⓘ button. Hover or keyboard focus previews the popover, a click or tap pins it, and Escape or a click outside closes it.
+- **Disclaimer:** a text button "About this tool" with a small ⓘ, beside the call to action. Hover or keyboard focus previews the popover above it, a click or tap pins it, and Escape or a click outside closes it.
+- **Call to action:** a solid ink rectangle (8px radius) with an arrow that steps right on hover; crimson on hover.
+- **Tile map:** one rounded square per jurisdiction in roughly its geographic place, labelled with its code. Colour is a single crimson scale from the lowest to the highest state for the chosen variable (death rate, smoking, obesity, inactivity, low fruit & veg), mixed into the surface so it works in both themes; labels turn to paper on the darker tiles. Hover or focus lifts a tile 2px with an ink ring and quietens the others; the legend marks its value; the readout, in the map's bottom-right ocean, shows the state's five observed values on small range tracks (median tick, crimson dot for the chosen variable) and "Click to start here". Variable chips are outlined; the chosen one is solid ink.
 - **Factor row:** name; change in points (crimson, only when moved); the value as an editable field (dotted underline at rest, hairline on hover, crimson ring on focus, amber when the text is invalid) followed by a muted %. The track fills crimson from the starting tick to the thumb, and the observed state range is a faint band. On hover or focus the row shows the starting value and the states' range. When the value is outside the historical data, or a typed value is refused, an amber line explains why.
 - **Presets:** underlined text buttons; the active one is underlined in crimson.
 - **Starting point versus scenario:** two 12px bars from zero on one scale. The starting point is slate. The scenario is crimson, with its uncertainty range as a translucent band and a slate tick where the starting point ends.
@@ -57,4 +52,4 @@ One cardiac cycle (ECG trace) whose R peak is a data point: the trace in ink, th
 - **Contribution bars:** ink bars from a zero line. Untouched factors show an open dot and "unchanged". The counter-intuitive fruit and veg coefficient is hatched amber.
 
 ## Motion
-On the landing page, the wordmark, description and call to action rise in sequence (≈1s). The field's points develop left to right and its axes draw in. The heart turns towards the pointer (damped spring) with a slow sway. It has no pulse, never reflects model output, and renders at no more than 30 fps. The light follows the pointer. In the app, numbers tween in about 320ms, comparison bars ease in 350ms, and the view swap uses a View Transition. `prefers-reduced-motion` removes the sway, the entrance sequence and the tweens.
+On the landing page the tiles appear once in a short stagger (about 0.7s in all), recolour over 350ms when the variable changes, and lift on hover; the legend marker slides to the hovered value. In the app, numbers tween in about 320ms, comparison bars ease in 350ms, and the view swap uses a View Transition. `prefers-reduced-motion` removes the stagger, the tweens and the transitions.

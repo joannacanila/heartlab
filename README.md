@@ -21,7 +21,7 @@ python3 -m venv .venv
 
 ## Using it
 
-1. **Landing page.** Click **Explore the simulator**. The background plots the dataset's 51 jurisdictions; move the pointer across it to read a state's values. The ⓘ icon opens the disclaimer.
+1. **Landing page.** One full screen: the HEARTLAB title over a tile map of the 51 jurisdictions coloured by the observed 1998 data. Switch the colouring between the death rate and the four risk factors, point at a state to read its figures, and click it to open the simulator from that state, or click **Explore the simulator**. **About this tool** opens the disclaimer.
 2. **1 · Starting point.** The default is the average of 51 jurisdictions (311.4 deaths per 100,000 people aged 35+, per year). You can choose a state instead.
 3. **2 · Adjust the risk factors.** Drag a slider, or click the number beside it and type a value (Enter to apply, Escape to cancel). Two presets are available: **Better habits** and **Lower smoking**. **Reset** returns to the starting point.
 4. **3 · How the estimate changed.** This section shows:
@@ -46,8 +46,8 @@ Values outside the range seen in the data are accepted, flagged as extrapolation
 
 ```
 app/backend/server.py        FastAPI JSON API; serves the frontend
-app/frontend/                index.html, app.js (UI), charts.js (SVG charts), heart.js (WebGL illustration),
-                             field.js (landing data field), styles.css, icons/, fonts/
+app/frontend/                index.html, app.js (UI), charts.js (SVG charts), atlas.js (landing tile map),
+                             styles.css, icons/, fonts/
 config/column_mapping.json   column → model-variable mapping, units, definitions, provenance
 src/                         data_processing, model, validation, simulation, sensitivity_analysis, engine, run_analysis
 tests/                       pytest suite (unit, API, Playwright browser tests); synthetic fixtures
@@ -70,11 +70,11 @@ HEARTLAB_DATA=/path/to/file ./run.sh       # load a different dataset file
 
 ## Tests
 
-`.venv/bin/python -m pytest -q` runs 117 tests:
+`.venv/bin/python -m pytest -q` runs 118 tests:
 
 - **Unit and integration** (`tests/test_heartlab.py`): ingestion, the regression, diagnostics, verification and validation, the simulation, sensitivity, and the real dataset.
 - **API contract** (`tests/test_api.py`).
-- **Headless-browser** (`tests/test_ui.py`): landing, disclaimer, typed inputs, scenarios, extrapolation, pricing, theme, upload, responsive layout and keyboard use.
+- **Headless-browser** (`tests/test_ui.py`): landing tile map, disclaimer, typed inputs, scenarios, extrapolation, pricing, theme, upload, responsive layout and keyboard use.
 
 Fixtures are synthetic and labelled as such. A synthetic file is flagged in the interface and is never written to `data/raw/` or `results/`. See the technical documentation, Section 13.
 

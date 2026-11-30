@@ -46,7 +46,7 @@ HEARTLAB fits the state-level multiple linear regression of Gordon & Guilfoos (2
 | Sensitivity | `src/sensitivity_analysis.py` | One-at-a-time grid, tornado, price × elasticity grid |
 | Orchestration | `src/engine.py` (`HeartLabEngine`) | Owns the loaded dataset and fitted models; exposes everything the API and the batch runner need |
 | Web backend | `app/backend/server.py` (FastAPI) | JSON API, dataset upload, serves the static frontend |
-| Frontend | `app/frontend/` (HTML, CSS, vanilla JavaScript, SVG, WebGL, Canvas 2D) | Landing page, simulator, model-evidence and methods pages. It renders numbers returned by the API |
+| Frontend | `app/frontend/` (HTML, CSS, vanilla JavaScript, SVG) | Landing page, simulator, model-evidence and methods pages. It renders numbers returned by the API |
 | Batch runner | `src/run_analysis.py` | Writes all result tables and figures to `results/` |
 
 ### 1.2 How the components communicate
@@ -96,7 +96,7 @@ Versions are those pinned in `requirements.txt` and installed in the project's `
 | Testing | pytest 9.2.0, httpx 0.28.1, Playwright 1.65.2 | | Unit, API (`TestClient`) and browser tests |
 | Test-only | xlwt 1.3.0 | | Writes a legacy `.xls` fixture |
 | Frontend | HTML, CSS, JavaScript (ES2020, no framework, no build step) | | UI |
-| Frontend rendering | SVG (charts), WebGL 1 (heart illustration), Canvas 2D (landing data field) | | Drawn by hand-written code; no chart library |
+| Frontend rendering | SVG charts and an HTML tile map | | Drawn by hand-written code; no chart library |
 | Fonts | Hanken Grotesk (variable), Fragment Mono | self-hosted woff2 | `app/frontend/fonts/` (licences in `fonts/LICENSE.md`) |
 
 There is no Node.js toolchain, bundler, database or external CDN. Package management is `pip` with `requirements.txt`.
@@ -112,8 +112,7 @@ app/
     index.html               Single page: landing, simulator, model evidence, methods (switched by URL hash)
     app.js                   Routing, API calls, simulator state and rendering, model/methods pages, upload
     charts.js                SVG chart renderers (state range, contribution bars, scatter, tornado, policy lines, histogram, forest)
-    heart.js                 WebGL raymarched heart illustration (decorative; never receives model output)
-    field.js                 Landing background: the dataset's 51 jurisdictions plotted on Canvas 2D
+    atlas.js                 Landing tile map: the jurisdictions coloured by observed 1998 data; hover reads, click opens the simulator
     styles.css               All styles and theme tokens
     mark.svg, icons/, site.webmanifest   Brand mark, favicon and touch icons, web manifest
     fonts/                   Self-hosted fonts and their licences
@@ -390,7 +389,7 @@ All endpoints are in `app/backend/server.py`. Responses are JSON.
 
 ## 11. Frontend architecture
 
-No framework and no build step: `index.html` loads `heart.js`, `field.js`, `charts.js` and `app.js` as classic scripts. Each file is an IIFE; `heart.js`, `field.js` and `charts.js` attach one object to `window` (`HeartSpecimen`, `LandingField`, `Charts`).
+No framework and no build step: `index.html` loads `atlas.js`, `charts.js` and `app.js` as classic scripts. Each file is an IIFE; `atlas.js` and `charts.js` attach one object to `window` (`Atlas`, `Charts`).
 
 ### 11.1 Routing
 
@@ -421,11 +420,11 @@ Display only: number formatting, chart geometry, the comparison-bar widths, and 
 
 ### 11.6 Landing page
 
-`field.js` draws the 51 jurisdictions from `/api/states` at their observed values (x = smoking %, y = observed CHD rate) on a Canvas 2D layer and labels the one nearest the pointer. `heart.js` renders the heart illustration in "ghost" mode (lines only) with WebGL 1, capped at 30 fps in that mode, with automatic resolution reduction on slow GPUs, and stopped when the landing is hidden. The heart has no pulse and never receives model output. Both respect `prefers-reduced-motion`. Without WebGL, an SVG mark is shown instead. Without a dataset, the field is not drawn.
+The landing is one full screen: a 10-row by 12-column CSS grid (`.plate`) with the HEARTLAB title in rows 1–2; the call to action sits in the empty cells of the map's bottom row. `enterLanding()` mounts `Atlas`, which places each jurisdiction on the 12 × 8 tile grid in rows 3–10 (a fixed table of positions in `atlas.js`); the variable chips, legend, description and readout are also placed in the map's empty cells. The atlas and colours it on one sequential scale from the lowest to the highest state for the chosen variable: the observed death rate or one of the four risk factors. The colour is a CSS `color-mix` of the accent with the surface, so it follows the theme. Pointing at or focusing a tile fills the readout with that state's five observed values, each on a small track spanning the range across states with a tick at the median, and moves a marker on the legend. Clicking a tile sets `S.pendingStart` and opens `#/simulate`, which starts from that state. The map is one Tab stop; arrow keys move between tiles. Tiles appear once with a short stagger, which is skipped under `prefers-reduced-motion`. Without a dataset the map is not drawn and the chips, legend and readout stay hidden. The atlas shows observed data only, never model output.
 
 ### 11.7 Theme and accessibility
 
-`data-theme` on `<html>` (stored in `localStorage["heartlab-theme"]`, applied before first paint); without a stored choice, `prefers-color-scheme` applies. Charts read CSS custom properties, so they follow the theme. The landing page is deep-toned in both themes. Controls are labelled, sliders expose `aria-valuetext`, the estimate region is `aria-live="polite"`, and the disclaimer button exposes `aria-expanded`.
+`data-theme` on `<html>` (stored in `localStorage["heartlab-theme"]`, applied before first paint); without a stored choice, `prefers-color-scheme` applies. Charts read CSS custom properties, so they follow the theme. Controls are labelled, sliders expose `aria-valuetext`, the estimate region is `aria-live="polite"`, and the disclaimer button exposes `aria-expanded`.
 
 ---
 
@@ -442,19 +441,19 @@ Writes `results/tables/*.csv` (descriptive statistics, correlations, excluded ro
 
 ## 13. Testing
 
-**Framework:** pytest. **Run all:** `.venv/bin/python -m pytest -q` (117 tests collected).
+**Framework:** pytest. **Run all:** `.venv/bin/python -m pytest -q` (118 tests collected).
 
 | File | Kind | Covers |
 |---|---|---|
 | `tests/test_heartlab.py` | Unit and integration | Ingestion (header detection, mapping by pattern/explicit/known names, missing and ambiguous headers, aggregate/note/territory/DC rows, numeric conversion, missing values and listwise deletion, synthetic flag, CSV/XLS/XLSX, duplicates); OLS recovery of known coefficients, agreement with the normal equation, summary consistency, backward elimination, diagnostics, nested intervals, difference as a linear combination; verification checks, LOOCV against brute force, sign check; policy pathway (sourced vs. assumed elasticity, limits); scenarios (zero difference at baseline, single and simultaneous changes, additivity, price flow, reduced model, state baselines, reset, determinism, invalid inputs, extrapolation warnings, Monte Carlo centring, State A); sensitivity grids; the batch runner; and real-data tests (`TestRealDataset`, skipped if the CSV is absent) |
 | `tests/test_api.py` | API contract (FastAPI `TestClient`) | Frontend and icon files served; State A returns no regression numbers; State B model and simulation; 422 on invalid requests; sensitivity; upload rejection and non-persistence of synthetic files; `/api/states` |
-| `tests/test_ui.py` | End-to-end (Playwright, headless Chromium; skipped if Chromium is not installed) | Landing (no controls, one call to action, fits the viewport); disclaimer on hover, click, Escape and keyboard focus; typed values synced with sliders and validated; live update equals the API value; presets and state baseline; extrapolation flagged and not clamped; collapsed pricing with demand kept separate; theme persistence; model and methods pages (including the three-column variable table); upload flow; no horizontal overflow at six viewport sizes; keyboard operation and labels; real-data end-to-end |
+| `tests/test_ui.py` | End-to-end (Playwright, headless Chromium; skipped if Chromium is not installed) | Landing (no controls, one call to action, fits the viewport; the tile map reads a state on hover, recolours by variable, moves by arrow keys and opens the simulator from a clicked state); disclaimer on hover, click, Escape and keyboard focus; typed values synced with sliders and validated; live update equals the API value; presets and state baseline; extrapolation flagged and not clamped; collapsed pricing with demand kept separate; theme persistence; model and methods pages (including the three-column variable table); upload flow; no horizontal overflow at six viewport sizes; keyboard operation and labels; real-data end-to-end |
 
 **Fixtures.** `tests/fixtures/synthetic.py` writes small spreadsheets from a known linear model with a fixed seed and deliberately messy layout. They contain the word SYNTHETIC and are not CDC data. The UI and API tests start their own uvicorn processes with `HEARTLAB_DATA` pointing at a fixture.
 
 **Setup for browser tests:** `.venv/bin/python -m playwright install chromium`.
 
-**Reproducing results:** the suite is deterministic (fixed seeds for fixtures and Monte Carlo). Browser tests take three to five minutes because each starts a server and renders the WebGL landing in software. They wait for conditions rather than fixed delays, and the server fixture allows 30 s for startup.
+**Reproducing results:** the suite is deterministic (fixed seeds for fixtures and Monte Carlo). Browser tests take three to five minutes because each starts a server and starts its own server. They wait for conditions rather than fixed delays, and the server fixture allows 30 s for startup.
 
 ---
 

@@ -62,7 +62,6 @@
 
   /* ---------------------------------------------------------------- routing */
   const VIEWS = ["landing", "simulate", "model", "methods"];
-  let heart = null;
   function viewFromHash() {
     const h = location.hash.replace(/^#\/?/, "").split(/[/?#]/)[0];
     return VIEWS.includes(h) && h !== "landing" ? h : "landing";
@@ -90,13 +89,23 @@
   /* ---------------------------------------------------------------- landing */
   let landingBuilt = false;
   function enterLanding() {
-    if (landingBuilt) { heart?.wake(); return; }
+    if (landingBuilt) return;
     landingBuilt = true;
-    const land = $("landing");
-    heart = window.HeartSpecimen.mount($("heroHeart"), { area: land, ghost: true, colorsFrom: land, maxScale: 1.5 });
-    if (S.data) window.LandingField.mount($("field"), { states: S.data.states, area: land, readout: $("fieldRead"), colorsFrom: land });
-    else $("fieldRead").hidden = true;
     setupDisclaimer();
+    if (!S.data) return;
+    const rows = S.data.states;
+    ["atlasChips", "atlasLegend", "atlasRead"].forEach((id) => { $(id).hidden = false; });
+    window.Atlas.mount({
+      grid: $("atlasGrid"), chips: $("atlasChips"), legend: $("atlasLegend"), readout: $("atlasRead"), states: rows, fmt: (x, d) => esc(fmt(x, d)),
+      metrics: [
+        { key: "observed_rate", label: "Death rate", long: "CHD deaths per 100,000, aged 35+", unit: "per 100,000" },
+        { key: "smoking", label: "Smoking", long: "Adults who smoke, %", unit: "%" },
+        { key: "obesity", label: "Obesity", long: "Adults with obesity, %", unit: "%" },
+        { key: "inactivity", label: "Inactivity", long: "Adults with no leisure-time exercise, %", unit: "%" },
+        { key: "fruit_veg", label: "Low fruit & veg", long: "Adults eating under five servings a day, %", unit: "%" },
+      ],
+      onPick: (code) => { S.pendingStart = code; location.hash = "#/simulate"; },
+    });
   }
 
   /* The disclaimer: previewed on hover or keyboard focus, pinned open by a click or tap, closed by Escape or a click outside. */
@@ -117,7 +126,10 @@
   /* ---------------------------------------------------------------- simulate: setup */
   let entered = false;
   async function enterSimulate() {
-    if (entered) { drawCharts(); return; }
+    if (entered) {
+      if (S.pendingStart) { const c = S.pendingStart; S.pendingStart = null; await setBaseline(c, true); }
+      drawCharts(); return;
+    }
     entered = true;
     const ready = S.status.ready;
     document.querySelector(".sim-grid").hidden = !ready;
@@ -127,7 +139,8 @@
     $("resetBtn").addEventListener("click", resetToStart);
     $("advBox").addEventListener("toggle", () => { if ($("advBox").open) renderAdvanced(); });
     document.querySelectorAll("#simulate [data-goto]").forEach((a) => a.addEventListener("click", () => { S.gotoAfter = a.dataset.goto; }));
-    await setBaseline("mean", false);
+    const start = S.pendingStart || "mean"; S.pendingStart = null;
+    await setBaseline(start, false);
     runNow();
     setupMini();
   }
