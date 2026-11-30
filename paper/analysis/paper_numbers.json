@@ -1,0 +1,606 @@
+{
+  "n": 51,
+  "states": [
+    "AK",
+    "AL",
+    "AR",
+    "AZ",
+    "CA",
+    "CO",
+    "CT",
+    "DC",
+    "DE",
+    "FL",
+    "GA",
+    "HI",
+    "IA",
+    "ID",
+    "IL",
+    "IN",
+    "KS",
+    "KY",
+    "LA",
+    "MA",
+    "MD",
+    "ME",
+    "MI",
+    "MN",
+    "MO",
+    "MS",
+    "MT",
+    "NC",
+    "ND",
+    "NE",
+    "NH",
+    "NJ",
+    "NM",
+    "NV",
+    "NY",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VA",
+    "VT",
+    "WA",
+    "WI",
+    "WV",
+    "WY"
+  ],
+  "summary": {
+    "name": "full",
+    "predictors": [
+      "smoking",
+      "obesity",
+      "inactivity",
+      "fruit_veg"
+    ],
+    "n": 51,
+    "df_model": 4,
+    "df_resid": 46,
+    "r_squared": 0.4576039600206977,
+    "adj_r_squared": 0.4104390869790193,
+    "f_statistic": 9.70221969253101,
+    "f_p_value": 8.931338753459372e-06,
+    "rmse": 43.4376058215963,
+    "aic": 534.1445414081529,
+    "bic": 543.8036695717745,
+    "alpha": 0.05,
+    "coefficients": [
+      {
+        "term": "const",
+        "estimate": 219.94798262263663,
+        "std_error": 112.82861000427006,
+        "t": 1.9493990275543815,
+        "p_value": 0.0573598962947502,
+        "ci_low": -7.164229887155244,
+        "ci_high": 447.0601951324285,
+        "significant": false,
+        "hc3_std_error": 112.95067964354645,
+        "hc3_p_value": 0.057619271582769804
+      },
+      {
+        "term": "smoking",
+        "estimate": 4.939509424941905,
+        "std_error": 2.4142915736184314,
+        "t": 2.0459456839915946,
+        "p_value": 0.04650334039669679,
+        "ci_low": 0.07979254189710172,
+        "ci_high": 9.799226307986707,
+        "significant": true,
+        "hc3_std_error": 3.010880787747329,
+        "hc3_p_value": 0.10771153805677677,
+        "standardized": 0.2594003807373002,
+        "standardized_ci_low": 0.004190338344854682,
+        "standardized_ci_high": 0.5146104231297457
+      },
+      {
+        "term": "obesity",
+        "estimate": 6.9769798311655435,
+        "std_error": 2.7570981066805493,
+        "t": 2.53055189231753,
+        "p_value": 0.014873942018044749,
+        "ci_low": 1.4272291864391757,
+        "ci_high": 12.526730475891911,
+        "significant": true,
+        "hc3_std_error": 3.358876376709299,
+        "hc3_p_value": 0.04339647257510724,
+        "standardized": 0.30823826429310214,
+        "standardized_ci_low": 0.06305402306186338,
+        "standardized_ci_high": 0.5534225055243409
+      },
+      {
+        "term": "inactivity",
+        "estimate": 3.702342266086972,
+        "std_error": 1.0267890057110984,
+        "t": 3.605747865914215,
+        "p_value": 0.0007630079964705336,
+        "ci_low": 1.6355231954722451,
+        "ci_high": 5.769161336701698,
+        "significant": true,
+        "hc3_std_error": 1.1319085281213868,
+        "hc3_p_value": 0.0020359000159800196,
+        "standardized": 0.4721468342674927,
+        "standardized_ci_low": 0.20857258557281486,
+        "standardized_ci_high": 0.7357210829621704
+      },
+      {
+        "term": "fruit_veg",
+        "estimate": -3.348426428326056,
+        "std_error": 1.6397595474109874,
+        "t": -2.042022828049929,
+        "p_value": 0.04690694360367773,
+        "ci_low": -6.649091204595747,
+        "ci_high": -0.0477616520563644,
+        "significant": true,
+        "hc3_std_error": 1.5163338866808216,
+        "hc3_p_value": 0.0322510378971635,
+        "standardized": -0.2682526386037965,
+        "standardized_ci_low": -0.532678945806129,
+        "standardized_ci_high": -0.0038263314014640782
+      }
+    ],
+    "significant_predictors": [
+      "smoking",
+      "obesity",
+      "inactivity",
+      "fruit_veg"
+    ],
+    "equation": "\u0176 = 219.9480 + 4.9395\u00b7smoking + 6.9770\u00b7obesity + 3.7023\u00b7inactivity - 3.3484\u00b7fruit_veg"
+  },
+  "independent_numpy": {
+    "beta": [
+      219.94798262263635,
+      4.939509424941895,
+      6.976979831165538,
+      3.702342266086979,
+      -3.3484264283260448
+    ],
+    "se": [
+      112.82861000427859,
+      2.4142915736184265,
+      2.7570981066805356,
+      1.0267890057111053,
+      1.6397595474110813
+    ],
+    "r2": 0.4576039600206976,
+    "p": [
+      0.057359896294768564,
+      0.04650334039669679,
+      0.014873942018044362,
+      0.0007630079964705736,
+      0.04690694360369049
+    ]
+  },
+  "max_abs_diff_beta_vs_numpy": 2.8421709430404007e-13,
+  "diagnostics": {
+    "residual_mean": 5.015595781836002e-15,
+    "residual_std": 43.43760582159631,
+    "jarque_bera": {
+      "statistic": 2.2154741172918797,
+      "p_value": 0.33030557813350286,
+      "skew": 0.07024706208331324,
+      "kurtosis": 4.0113542684296295
+    },
+    "shapiro_wilk": {
+      "statistic": 0.9832895302824696,
+      "p_value": 0.6847866937690479
+    },
+    "condition_number": 1616.4200333725698,
+    "vif": {
+      "smoking": 1.3633091210244106,
+      "obesity": 1.258299220304134,
+      "inactivity": 1.4541351599191965,
+      "fruit_veg": 1.4635519441170048
+    },
+    "breusch_pagan": {
+      "lm": 0.7952698789970102,
+      "p_value": 0.9390810762358075,
+      "f": 0.18216617411194028,
+      "f_p_value": 0.9464998485344469
+    },
+    "white": {
+      "lm": 8.384661319909082,
+      "p_value": 0.8683393211479496
+    },
+    "thresholds": {
+      "cooks_d": 0.0784313725490196,
+      "leverage": 0.19607843137254902,
+      "studentized": 2.5
+    }
+  },
+  "flagged": {
+    "influential_cooks": [
+      [
+        "AK",
+        0.15679802742132368
+      ],
+      [
+        "AZ",
+        0.12042871369218201
+      ],
+      [
+        "DC",
+        0.11855430896429259
+      ],
+      [
+        "NV",
+        0.22176725341804934
+      ],
+      [
+        "NY",
+        0.0895634404900278
+      ]
+    ],
+    "outliers": [
+      [
+        "AK",
+        -3.0306829708679315,
+        212.4,
+        328.0224405581657
+      ],
+      [
+        "NY",
+        3.16777035860885,
+        440.6,
+        318.02977235013987
+      ]
+    ],
+    "high_leverage": [
+      [
+        "AZ",
+        0.5063157528232639
+      ],
+      [
+        "NV",
+        0.34388442573958167
+      ],
+      [
+        "UT",
+        0.23030207086090312
+      ]
+    ]
+  },
+  "verification": [
+    {
+      "check": "Coefficients equal (X'X)^-1 X'y",
+      "expected": [
+        219.9479826226256,
+        4.939509424941543,
+        6.976979831165806,
+        3.702342266086851,
+        -3.348426428325818
+      ],
+      "actual": [
+        219.94798262263663,
+        4.939509424941905,
+        6.9769798311655435,
+        3.702342266086972,
+        -3.348426428326056
+      ],
+      "passed": true
+    },
+    {
+      "check": "R^2 = 1 - SSE/SST",
+      "expected": 0.4576039600206976,
+      "actual": 0.4576039600206977,
+      "passed": true
+    },
+    {
+      "check": "F = (R^2/k)/((1-R^2)/(n-k-1))",
+      "expected": 9.702219692531006,
+      "actual": 9.70221969253101,
+      "passed": true
+    },
+    {
+      "check": "p(F) from F distribution",
+      "expected": 8.931338753459414e-06,
+      "actual": 8.931338753459372e-06,
+      "passed": true
+    },
+    {
+      "check": "Residuals sum to zero",
+      "expected": 0.0,
+      "actual": 2.5579538487363607e-13,
+      "passed": true
+    },
+    {
+      "check": "Y-hat at predictor means equals mean(Y)",
+      "expected": 311.3588235294117,
+      "actual": 311.35882352941167,
+      "passed": true
+    }
+  ],
+  "loocv": {
+    "press": 106979.24558034065,
+    "rmse_in_sample": 41.25339619473043,
+    "rmse_loocv": 45.79991557067752,
+    "mae_loocv": 35.51072867077998,
+    "predicted_r_squared": 0.33146145870671784
+  },
+  "loocv_hat_vs_bruteforce_max_diff": 7.958078640513122e-13,
+  "correlations": {
+    "heart_disease": {
+      "heart_disease": 1.0,
+      "smoking": 0.4632,
+      "obesity": 0.4663,
+      "inactivity": 0.4984,
+      "fruit_veg": 0.1551
+    },
+    "smoking": {
+      "heart_disease": 0.4632,
+      "smoking": 1.0,
+      "obesity": 0.4313,
+      "inactivity": 0.3486,
+      "fruit_veg": 0.3495
+    },
+    "obesity": {
+      "heart_disease": 0.4663,
+      "smoking": 0.4313,
+      "obesity": 1.0,
+      "inactivity": 0.2514,
+      "fruit_veg": 0.2701
+    },
+    "inactivity": {
+      "heart_disease": 0.4984,
+      "smoking": 0.3486,
+      "obesity": 0.2514,
+      "inactivity": 1.0,
+      "fruit_veg": 0.5282
+    },
+    "fruit_veg": {
+      "heart_disease": 0.1551,
+      "smoking": 0.3495,
+      "obesity": 0.2701,
+      "inactivity": 0.5282,
+      "fruit_veg": 1.0
+    }
+  },
+  "baseline_mean": {
+    "smoking": 23.211764705882352,
+    "obesity": 18.105882352941173,
+    "inactivity": 28.813725490196084,
+    "fruit_veg": 76.52745098039217
+  },
+  "policy_20_m02": {
+    "baseline": {
+      "estimate": 311.35882352941167,
+      "ci_low": 299.11542342244906,
+      "ci_high": 323.6022236363743,
+      "pi_low": 223.0704097860609,
+      "pi_high": 399.6472372727624
+    },
+    "scenario": {
+      "estimate": 306.77263430804214,
+      "ci_low": 293.72426542805675,
+      "ci_high": 319.82100318802753,
+      "pi_low": 218.36899702107252,
+      "pi_high": 395.17627159501177
+    },
+    "difference": {
+      "delta": -4.586189221369599,
+      "std_error": 2.241598717529023,
+      "ci_low": -9.098293414427207,
+      "ci_high": -0.07408502831199204
+    },
+    "relative_change_pct": -1.472959452178935,
+    "policy": {
+      "price_increase_pct": 20.0,
+      "demand_elasticity": -0.4,
+      "demand_elasticity_status": "sourced",
+      "demand_elasticity_source": "Bader, Boisclair & Ferrence (2011), Introduction: a 10% cigarette price increase reduces demand by about 4% in the general adult population of high-income countries (attributed to Jha & Chaloupka, 1999).",
+      "demand_change_pct": -8.0,
+      "prevalence_elasticity": -0.2,
+      "prevalence_elasticity_status": "assumption",
+      "prevalence_change_pct": -4.0,
+      "smoking_base": 23.211764705882352,
+      "smoking_new": 22.283294117647056,
+      "smoking_change_points": -0.9284705882352959,
+      "regression_effect": {
+        "delta": -4.586189221369599,
+        "std_error": 2.241598717529023,
+        "ci_low": -9.098293414427207,
+        "ci_high": -0.07408502831199204
+      }
+    }
+  },
+  "policy_20_m02_mc_coef_only": {
+    "draws": 5000,
+    "seed": 20171,
+    "mean": -4.585787809631032,
+    "sd": 2.223652519654767,
+    "quantiles": {
+      "p2_5": -8.921937370963729,
+      "p5": -8.211134173148839,
+      "p25": -6.114589487326238,
+      "p50": -4.5669961255700375,
+      "p75": -3.067268630328302,
+      "p95": -0.9885243953622218,
+      "p97_5": -0.15474138255215533
+    },
+    "prob_decrease": 0.9806,
+    "histogram": null,
+    "elasticity_range": null
+  },
+  "policy_20_mc_es_uniform_m04_0": {
+    "draws": 5000,
+    "seed": 20171,
+    "mean": -4.59566209714367,
+    "sd": 3.6557001416200245,
+    "quantiles": {
+      "p2_5": -13.074151569147219,
+      "p5": -11.713305506731485,
+      "p25": -6.823926545289165,
+      "p50": -3.864531176386939,
+      "p75": -1.6425316748536574,
+      "p95": -0.17034015225876678,
+      "p97_5": -0.025229432948524387
+    },
+    "prob_decrease": 0.9806,
+    "histogram": null,
+    "elasticity_range": [
+      -0.4,
+      0.0
+    ]
+  },
+  "combined": {
+    "baseline": {
+      "estimate": 311.35882352941167,
+      "ci_low": 299.11542342244906,
+      "ci_high": 323.6022236363743,
+      "pi_low": 223.0704097860609,
+      "pi_high": 399.6472372727624
+    },
+    "scenario": {
+      "estimate": 292.07993560476416,
+      "ci_low": 275.67213444483156,
+      "ci_high": 308.48773676469676,
+      "pi_low": 203.11837596217583,
+      "pi_high": 381.0414952473525
+    },
+    "difference": {
+      "delta": -19.2788879246476,
+      "std_error": 5.4265828909897245,
+      "ci_low": -30.20203274309229,
+      "ci_high": -8.35574310620291
+    },
+    "relative_change_pct": -6.191855334662283,
+    "inputs": [
+      {
+        "variable": "smoking",
+        "baseline": 23.211764705882352,
+        "scenario": 22.283294117647056,
+        "change": -0.9284705882352959,
+        "pct_change": -4.000000000000008,
+        "in_model": true,
+        "contribution": -4.586189221369599
+      },
+      {
+        "variable": "obesity",
+        "baseline": 18.105882352941173,
+        "scenario": 16.0,
+        "change": -2.1058823529411725,
+        "pct_change": -11.630929174788806,
+        "in_model": true,
+        "contribution": -14.692698703278
+      },
+      {
+        "variable": "inactivity",
+        "baseline": 28.813725490196084,
+        "scenario": 28.813725490196084,
+        "change": 0.0,
+        "pct_change": 0.0,
+        "in_model": true,
+        "contribution": 0.0
+      },
+      {
+        "variable": "fruit_veg",
+        "baseline": 76.52745098039217,
+        "scenario": 76.52745098039217,
+        "change": 0.0,
+        "pct_change": 0.0,
+        "in_model": true,
+        "contribution": -0.0
+      }
+    ]
+  },
+  "robust_refit": {
+    "dropped": [
+      "AK",
+      "AZ",
+      "DC",
+      "NV",
+      "NY"
+    ],
+    "n": 46,
+    "r2": 0.6394327875055987,
+    "adj_r2": 0.6042554984817547,
+    "coefficients": [
+      {
+        "term": "const",
+        "full_estimate": 219.94798262263663,
+        "full_p": 0.0573598962947502,
+        "refit_estimate": 93.4225937777627,
+        "refit_p": 0.315413626980555,
+        "refit_ci_low": -92.20935514430147,
+        "refit_ci_high": 279.05454269982687
+      },
+      {
+        "term": "smoking",
+        "full_estimate": 4.939509424941905,
+        "full_p": 0.04650334039669679,
+        "refit_estimate": 5.178874855661071,
+        "refit_p": 0.029832389775006928,
+        "refit_ci_low": 0.5318632663498573,
+        "refit_ci_high": 9.825886444972285
+      },
+      {
+        "term": "obesity",
+        "full_estimate": 6.9769798311655435,
+        "full_p": 0.014873942018044749,
+        "refit_estimate": 7.701687679338902,
+        "refit_p": 0.0071619242393682,
+        "refit_ci_low": 2.2071203554985246,
+        "refit_ci_high": 13.19625500317928
+      },
+      {
+        "term": "inactivity",
+        "full_estimate": 3.702342266086972,
+        "full_p": 0.0007630079964705336,
+        "refit_estimate": 3.295886461741296,
+        "refit_p": 0.0009264680497864359,
+        "refit_ci_low": 1.4316774179955185,
+        "refit_ci_high": 5.160095505487074
+      },
+      {
+        "term": "fruit_veg",
+        "full_estimate": -3.348426428326056,
+        "full_p": 0.04690694360367773,
+        "refit_estimate": -1.7360953003918287,
+        "refit_p": 0.22918220996122435,
+        "refit_ci_low": -4.608366019742406,
+        "refit_ci_high": 1.1361754189587485
+      }
+    ]
+  },
+  "tornado": [
+    {
+      "variable": "inactivity",
+      "sd": 7.214430527986062,
+      "yhat_minus_1sd": 284.6485324599007,
+      "yhat_plus_1sd": 338.0691145989226,
+      "baseline_yhat": 311.35882352941167,
+      "swing": 53.42058213902192
+    },
+    {
+      "variable": "obesity",
+      "sd": 2.49931284674055,
+      "yhat_minus_1sd": 293.9211682059299,
+      "yhat_plus_1sd": 328.79647885289353,
+      "baseline_yhat": 311.35882352941167,
+      "swing": 34.87531064696361
+    },
+    {
+      "variable": "fruit_veg",
+      "sd": 4.532155267921547,
+      "yhat_minus_1sd": 326.5344120057973,
+      "yhat_plus_1sd": 296.18323505302595,
+      "baseline_yhat": 311.35882352941167,
+      "swing": 30.351176952771368
+    },
+    {
+      "variable": "smoking",
+      "sd": 2.970902021866324,
+      "yhat_minus_1sd": 296.684024991824,
+      "yhat_plus_1sd": 326.0336220669993,
+      "baseline_yhat": 311.35882352941167,
+      "swing": 29.349597075175325
+    }
+  ]
+}
